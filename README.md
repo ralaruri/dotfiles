@@ -1,6 +1,6 @@
 ## Ramzi's Dotfiles
 
-> 🪦 *RIP Intel MacBook Pro (x86_64, `/usr/local`). You ran hot, your fans screamed, and you compiled everything I asked. Now running on Apple Silicon.*
+> 🪦 RIP Intel Mac GG
 
 ## New Machine Setup
 
