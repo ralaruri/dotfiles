@@ -63,6 +63,31 @@ nvim                # lazy.nvim + Mason install plugins/LSPs on first launch
 - Rectangle: open it once and grant Accessibility permissions.
 - Set up SSH/GPG keys and `~/.gitconfig` (not stored in this repo).
 
+### direnv (per-project environments)
+
+**Why:** direnv loads environment variables when you `cd` into a project and unloads them when you leave. That means:
+- **Secrets stay out of your shell config.** API keys and tokens live in each project's `.envrc`, not in `.zshrc` (which is public in this repo).
+- **No more "did I activate the venv?"** `layout uv` creates and activates the project's Python `.venv` automatically.
+- **Projects don't leak into each other.** `DATABASE_URL`, `AWS_PROFILE`, `GOOGLE_CLOUD_PROJECT` and so on only exist while you're inside that project.
+- **Safe by default.** direnv won't run an `.envrc` until you approve it with `direnv allow`, and it asks again whenever the file changes.
+
+**Setup:** `direnv` comes from the Brewfile, the hook is already in `.zshrc` (`eval "$(direnv hook zsh)"`), and `stow` links the config in `.config/direnv/`:
+- `direnv.toml` hides the noisy variable list on every `cd`
+- `direnvrc` adds a `layout uv` helper available in every `.envrc`
+
+**Use it in a project:**
+```bash
+cd ~/projects/my-app
+cat > .envrc <<'ENVRC'
+layout uv                        # Python: create + activate .venv with uv
+export OPENAI_API_KEY="..."      # project-only secrets
+dotenv_if_exists .env            # also load a .env file if there is one
+ENVRC
+direnv allow
+```
+
+> **Never commit `.envrc` or `.env` if they hold secrets.** Add them to the project's `.gitignore`.
+
 ### Optional: Herdr
 [Herdr](https://herdr.dev/) is an app for running coding agents (Apple Silicon only). Maybe install it:
 ```bash
@@ -116,4 +141,5 @@ All Homebrew packages and apps live in [`Brewfile`](Brewfile). If you install so
 | nb | `.config/nb/` | Daily note templates |
 | Starship | `.config/starship.toml` | Prompt config |
 | Zsh | `.zshrc` | Shell config, plugins, and `nb-daily` function |
+| direnv | `.config/direnv/` | Per-project env config + `layout uv` helper |
 | asdf | `.tool-versions` | Global runtime versions (python, go, node, ...) |

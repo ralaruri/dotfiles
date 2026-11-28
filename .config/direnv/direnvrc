@@ -1,0 +1,13 @@
+# Shared helpers available in every .envrc
+
+# `layout uv` — create/activate a uv-managed .venv for Python projects.
+# (Newer direnv ships its own `layout uv`; this keeps it working on any version.)
+layout_uv() {
+  if [[ ! -d .venv ]]; then
+    log_status "creating .venv with uv"
+    uv venv --quiet
+  fi
+  VIRTUAL_ENV="$(pwd)/.venv"
+  export VIRTUAL_ENV
+  PATH_add "$VIRTUAL_ENV/bin"
+}
