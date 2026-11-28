@@ -63,6 +63,13 @@ nvim                # lazy.nvim + Mason install plugins/LSPs on first launch
 - Rectangle: open it once and grant Accessibility permissions.
 - Set up SSH/GPG keys and `~/.gitconfig` (not stored in this repo).
 
+### Optional: Herdr
+[Herdr](https://herdr.dev/) is an app for running coding agents (Apple Silicon only). Maybe install it:
+```bash
+curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+```
+Or download the [.dmg](https://releases.herdr.dev/app/Herdr.dmg). Its config lives in `~/.config/herdr-app`. If you keep it, consider adding that folder to this repo.
+
 ## Using GNU Stow
 
 [GNU Stow](https://www.gnu.org/software/stow/) creates symlinks from this repo into your home directory, so configs stay version-controlled.
