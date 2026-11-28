@@ -1,0 +1,12 @@
+# Files in the repo that should NOT be symlinked into ~
+# (this file replaces stow's built-in ignore list, so the defaults are repeated here)
+\.git
+\.gitignore
+\.gitmodules
+^/README.*
+^/LICENSE.*
+^/COPYING
+^/Brewfile
+^/Brewfile\.lock\.json
+^/\.stow-local-ignore
+\.DS_Store
