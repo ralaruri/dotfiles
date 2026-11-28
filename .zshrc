@@ -1,3 +1,10 @@
+# Homebrew — works on Apple Silicon (/opt/homebrew) and Intel (/usr/local)
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
 # Poetry — Python dependency manager
 export PATH="$HOME/.poetry/bin:$PATH"
 
@@ -13,34 +20,38 @@ eval "$(starship init zsh)"
 # Direnv — auto-load .envrc per directory
 eval "$(direnv hook zsh)"
 
-# asdf — runtime version manager (node, python, ruby, etc.)
-. /usr/local/opt/asdf/libexec/asdf.sh
+# asdf — runtime version manager (node, python, go, etc.)
+# asdf >= 0.16 is a single binary; it only needs its shims dir on PATH
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 # Use neovim as default editor
 alias vim=nvim
+export EDITOR=nvim
 
-# Rust/Cargo toolchain
-. "$HOME/.cargo/env"
+# Rust/Cargo toolchain (only if rustup is installed)
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # pnpm — fast Node.js package manager
-export PNPM_HOME="/Users/ramzi/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
-# Google Cloud SDK — use asdf-managed Python
-export CLOUDSDK_PYTHON=$(asdf which python3)
+# Google Cloud SDK — use asdf-managed Python (if one is set)
+if command -v asdf &>/dev/null && asdf which python3 &>/dev/null; then
+  export CLOUDSDK_PYTHON=$(asdf which python3)
+fi
 export PATH="$HOME/.local/bin:$PATH"
 
 # --- Zsh Plugins ---
 
 # Autosuggestions — grey text inline suggestions from history
-source /usr/local/opt/zsh-autosuggestions/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#808080"
 
-# Syntax highlighting — colorizes commands as you type
-source /usr/local/opt/zsh-syntax-highlighting/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Syntax highlighting — colorizes commands as you type (must be sourced last-ish)
+source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # --- nb daily note ---
 
