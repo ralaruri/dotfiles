@@ -1,5 +1,7 @@
 ## Ramzi's Dotfiles
 
+> 🪦 *RIP Intel MacBook Pro (x86_64, `/usr/local`). You ran hot, your fans screamed, and you compiled everything I asked. Now running on Apple Silicon.*
+
 ## New Machine Setup
 
 Run these steps in order on a fresh Mac.
@@ -9,7 +11,7 @@ Run these steps in order on a fresh Mac.
 xcode-select --install
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# Put brew on PATH for this shell (Apple Silicon path; Intel Macs use /usr/local)
+# Put brew on PATH for this shell (Apple Silicon)
 eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
