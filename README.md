@@ -1,4 +1,4 @@
-## Ramzi's Dotfiles
+## Dotfiles
 
 > 🪦 RIP Intel Mac GG
 
@@ -40,7 +40,8 @@ mv ~/.zshrc ~/.zshrc.bak 2>/dev/null
 
 # IMPORTANT: create ~/.config first. If it doesn't exist, stow symlinks the
 # whole directory, and every app would then write its config into this repo.
-mkdir -p ~/.config
+# Keep Pi sessions, credentials and plans outside the dotfiles repo too.
+mkdir -p ~/.config ~/.pi/agent ~/.pi/plans
 
 cd ~/dotfiles
 stow .
@@ -62,6 +63,14 @@ nvim                # lazy.nvim + Mason install plugins/LSPs on first launch
 - Nerd Font: Hack Nerd Font (from the Brewfile) provides the icons nvim expects (`have_nerd_font = true`).
 - Rectangle: open it once and grant Accessibility permissions.
 - Set up SSH/GPG keys and `~/.gitconfig` (not stored in this repo).
+
+### Pi terminal
+
+**[Pi guide: commands, shortcuts and parallel agents](README-PI.md)**
+
+After stowing, set `theme` to `dracula` and `externalEditor` to `nvim` in `~/.pi/agent/settings.json` and run `/reload`. Ctrl+G opens Neovim. Esc with text enters normal mode; use `hjkl`, `w`, `b`, `0`, `$`, `x`, `u`, and `i/a/I/A`. Esc with empty input or in normal mode keeps Pi's interrupt behavior.
+
+Tab titles use the directory and `/name` or Git branch (π idle, ● running, ? awaiting a dialog). macOS notifications use the same label; run `PI_QUIET=1 pi` to mute. `pi --no-extensions` skips the custom UI.
 
 ### Optional: Herdr
 [Herdr](https://herdr.dev/) is an app for running coding agents (Apple Silicon only). Maybe install it:
@@ -110,6 +119,7 @@ All Homebrew packages and apps live in [`Brewfile`](Brewfile). If you install so
 
 | Tool | Path | Description |
 |------|------|-------------|
+| Pi | `.pi/agent/` | Global instructions and prompt templates. Run `/reload` after changes. Plans live in `~/.pi/plans/<project>/`. |
 | Neovim | `.config/nvim/` | Editor config (Kickstart-based) |
 | Tmux | `.config/tmux/` | Terminal multiplexer |
 | Ghostty | `.config/ghostty/` | Terminal emulator |

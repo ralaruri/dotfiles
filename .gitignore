@@ -1,0 +1,15 @@
+# Track portable Pi configuration, never runtime state.
+/.pi/*
+!/.pi/agent/
+/.pi/agent/*
+!/.pi/agent/AGENTS.md
+!/.pi/agent/extensions/
+/.pi/agent/extensions/*
+!/.pi/agent/extensions/workbench.ts
+!/.pi/agent/extensions/orchestration.ts
+!/.pi/agent/themes/
+/.pi/agent/themes/*
+!/.pi/agent/themes/dracula.json
+!/.pi/agent/prompts/
+/.pi/agent/prompts/*
+!/.pi/agent/prompts/*.md

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://pi.dev/schemas/theme.schema.json",
+  "name": "dracula",
+  "appearance": "dark",
+  "vars": {
+    "fg": "#f8f8f2", "panel": "#343746", "selection": "#44475a",
+    "secondary": "#b5bad4", "soft": "#939dc4", "comment": "#6272a4",
+    "purple": "#bd93f9", "pink": "#ff79c6", "cyan": "#8be9fd",
+    "green": "#50fa7b", "yellow": "#f1fa8c", "orange": "#ffb86c", "red": "#ff5555"
+  },
+  "colors": {
+    "accent": "purple", "border": "comment", "borderAccent": "purple", "borderMuted": "comment",
+    "success": "green", "error": "red", "warning": "orange", "muted": "secondary", "dim": "soft",
+    "text": "fg", "thinkingText": "secondary", "selectedBg": "selection",
+    "userMessageBg": "panel", "userMessageText": "fg",
+    "customMessageBg": "#383149", "customMessageText": "fg", "customMessageLabel": "purple",
+    "toolPendingBg": "#303240", "toolSuccessBg": "#253735", "toolErrorBg": "#442e3b",
+    "toolTitle": "fg", "toolOutput": "secondary",
+    "mdHeading": "pink", "mdLink": "cyan", "mdLinkUrl": "soft", "mdCode": "green",
+    "mdCodeBlock": "fg", "mdCodeBlockBorder": "comment", "mdQuote": "secondary",
+    "mdQuoteBorder": "purple", "mdHr": "comment", "mdListBullet": "pink",
+    "toolDiffAdded": "green", "toolDiffRemoved": "red", "toolDiffContext": "secondary",
+    "syntaxComment": "soft", "syntaxKeyword": "pink", "syntaxFunction": "green",
+    "syntaxVariable": "fg", "syntaxString": "yellow", "syntaxNumber": "purple",
+    "syntaxType": "cyan", "syntaxOperator": "pink", "syntaxPunctuation": "fg",
+    "thinkingOff": "comment", "thinkingMinimal": "soft", "thinkingLow": "cyan",
+    "thinkingMedium": "purple", "thinkingHigh": "pink", "thinkingXhigh": "orange",
+    "thinkingMax": "red", "bashMode": "green"
+  },
+  "export": { "pageBg": "#282a36", "cardBg": "panel", "infoBg": "selection" }
+}
